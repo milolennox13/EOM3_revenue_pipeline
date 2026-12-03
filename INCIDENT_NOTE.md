@@ -1,16 +1,13 @@
 # Incident note: store revenue pipeline
 
-**Your name:**
-**Date:**
+**Your name:** Milo Lennox
+**Date:** 03/12/26
 
 ## Summary
 
-In two or three sentences: what was wrong with the report, and what state is it in now?
+The report had numerous issues along the data pipeline which caused problems for stakeholders. Data was not always extracted in the correct format and cleaning was often faulty or insufficient. Now, the pipeline is much improved - it will safely run repeatedly and produce clean outputs showing the correct data.
 
 ## Faults found
-
-Copy the block below once for every fault you fixed.
-
 ### Fault 1
 
 - **Symptom:** Operations observed doubled values in the table - "Operations, 07:45. The nightly job timed out, so we reran it at 07:30. Since the rerun, every figure in the table is double what it was yesterday."
@@ -34,7 +31,7 @@ Copy the block below once for every fault you fixed.
 
 ### Fault 4
 
-- **Symptom:** The outputs were not using the latest targets - "Finance, 08:25. Reminder: we resubmitted store 2's April target on 10 April. The later submission replaces the earlier one."
+- **Symptom:** Finance reminded us that outputs should use the most recent targets - "Finance, 08:25. Reminder: we resubmitted store 2's April target on 10 April. The later submission replaces the earlier one."
 - **Root cause:** In the file ```transform.py```, the function ```clean_targets``` did not deal with duplicate targets (targets with matching ```store_id``` and ```month```). When joined onto the ```summary``` table, the first matching row was selected which happened to be the earliest submitted target.
 - **Fix:** Updated the ```clean_targets``` function to only keep the most recently submitted target for each store and month.
 - **Prevention:** ```test_clean_targets_keeps_only_the_latest_submission``` in ```test_transform.py```.
@@ -48,10 +45,10 @@ Copy the block below once for every fault you fixed.
 
 ### Fault 6
 
-- **Symptom:** what someone saw, and which message it explains.
-- **Root cause:** the file and function, and why the code gave the wrong result.
-- **Fix:** what you changed.
-- **Prevention:** a test, a check or a habit that would catch this next time.
+- **Symptom:** Customer services - Customer services, 09:05. The report says there were no payments for unreturned rentals in any month. We know a film rented from store 2 in March has never come back.
+- **Root cause:** In ```transform.py```, the function ```clean_payments.py``` removed NAs. We want to allow NAs for the return date as this is used as an indicator for when the item has not been returned yet.
+- **Fix:** Added ```subset = ["payment_id", "amount", "payment_date", "store_id"]``` to the ```dropna``` method call, allowing NA values for ```returned_date``` only.
+- **Prevention:** ```test_clean_payments_keeps_unreturned_rentals``` in ```test_transform.py```.
 
 ## Checks after the fixes
 
@@ -59,7 +56,19 @@ Paste the last lines that `python run_pipeline.py` prints on its second run, and
 from `pytest`.
 
 ```
-(paste here)
+Connected to PostgreSQL.
+Extracted 14414 payments and 7 target rows
+ store_id      month  revenue  payments  unreturned  target_gbp  pct_of_target
+        1 2007-02-01  4136.19       981           0        4000          103.4
+        2 2007-02-01  4215.65      1035           0        4100          102.8
+        1 2007-03-01 11826.23      2777           0       12000           98.6
+        2 2007-03-01 12060.33      2867           1       11800          102.2
+        1 2007-04-01 14423.39      3361           0       14000          103.0
+        2 2007-04-01 14136.07      3393           0       14500           97.5
+Loaded 6 rows into ml_store_monthly_revenue
+Loaded: £60,797.86 from 14,414 payments
+Source: £60,797.86 from 14,414 payments
+Totals match the source: True
 ```
 
 ## Anything still open

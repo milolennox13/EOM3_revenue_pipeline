@@ -82,7 +82,7 @@ def test_clean_targets_keeps_only_the_latest_submission():
     assert targets["target_gbp"].tolist() == [5100]
 
 
-def todo_test_clean_payments_keeps_unreturned_rentals():
+def test_clean_payments_keeps_unreturned_rentals():
     """A payment whose film hasn't come back yet is still revenue."""
     payments = clean_payments(make_payments(["2007-03-20", None]))
-    pytest.fail("Write your assert, then delete this line")
+    assert len(payments) == 2
