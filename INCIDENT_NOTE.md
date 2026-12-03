@@ -73,4 +73,7 @@ Totals match the source: True
 
 ## Anything still open
 
-Faults you suspect but didn't fix, or questions you would ask the business.
+- Fault 1 could use a more robust fix using try and except so that a faulty run does not load to the database.
+- Fault 2 could run into more issues if the month_start was not always formatted in this same way.
+- Fault 2 could also reoccur with payment dates and return dates if their formats became inconsistent.
+- Fault 3 could still fail if other more wildly different formattings of store id occurred.
