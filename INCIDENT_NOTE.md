@@ -77,3 +77,4 @@ Totals match the source: True
 - Fault 2 could run into more issues if the month_start was not always formatted in this same way.
 - Fault 2 could also reoccur with payment dates and return dates if their formats became inconsistent.
 - Fault 3 could still fail if other more wildly different formattings of store id occurred.
+- The issue in the stretch goal is caused by ```app.py``` using an old snapshot of the data rather than the updated table. To fix it, replace the ```read_csv``` command with a ```read_sql``` command.
