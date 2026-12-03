@@ -13,6 +13,41 @@ Copy the block below once for every fault you fixed.
 
 ### Fault 1
 
+- **Symptom:** Operations observed doubled values in the table - "Operations, 07:45. The nightly job timed out, so we reran it at 07:30. Since the rerun, every figure in the table is double what it was yesterday."
+- **Root cause:** In the file ```load.py```, the function ```load_table``` currently appends the new data if the table already exists. This means that running the pipeline multiple times will produce duplicate data.
+- **Fix:** Changed value of parameter ```if_exists``` from ```"append"``` to ```"replace"``` within the ```to_sql``` method call in ```load_table```.
+- **Prevention:** Check that the number of rows in the outputted table match the number of rows returned by ```load_table```.
+
+### Fault 2
+
+- **Symptom:** what someone saw, and which message it explains.
+- **Root cause:** the file and function, and why the code gave the wrong result.
+- **Fix:** what you changed.
+- **Prevention:** a test, a check or a habit that would catch this next time.
+
+### Fault 3
+
+- **Symptom:** what someone saw, and which message it explains.
+- **Root cause:** the file and function, and why the code gave the wrong result.
+- **Fix:** what you changed.
+- **Prevention:** a test, a check or a habit that would catch this next time.
+
+### Fault 4
+
+- **Symptom:** what someone saw, and which message it explains.
+- **Root cause:** the file and function, and why the code gave the wrong result.
+- **Fix:** what you changed.
+- **Prevention:** a test, a check or a habit that would catch this next time.
+
+### Fault 5
+
+- **Symptom:** what someone saw, and which message it explains.
+- **Root cause:** the file and function, and why the code gave the wrong result.
+- **Fix:** what you changed.
+- **Prevention:** a test, a check or a habit that would catch this next time.
+
+### Fault 6
+
 - **Symptom:** what someone saw, and which message it explains.
 - **Root cause:** the file and function, and why the code gave the wrong result.
 - **Fix:** what you changed.
