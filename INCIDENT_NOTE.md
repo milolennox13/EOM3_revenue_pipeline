@@ -34,10 +34,10 @@ Copy the block below once for every fault you fixed.
 
 ### Fault 4
 
-- **Symptom:** what someone saw, and which message it explains.
-- **Root cause:** the file and function, and why the code gave the wrong result.
-- **Fix:** what you changed.
-- **Prevention:** a test, a check or a habit that would catch this next time.
+- **Symptom:** The outputs were not using the latest targets - "Finance, 08:25. Reminder: we resubmitted store 2's April target on 10 April. The later submission replaces the earlier one."
+- **Root cause:** In the file ```transform.py```, the function ```clean_targets``` did not deal with duplicate targets (targets with matching ```store_id``` and ```month```). When joined onto the ```summary``` table, the first matching row was selected which happened to be the earliest submitted target.
+- **Fix:** Updated the ```clean_targets``` function to only keep the most recently submitted target for each store and month.
+- **Prevention:** ```test_clean_targets_keeps_only_the_latest_submission``` in ```test_transform.py```.
 
 ### Fault 5
 
