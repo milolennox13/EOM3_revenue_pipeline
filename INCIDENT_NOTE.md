@@ -23,14 +23,14 @@ Copy the block below once for every fault you fixed.
 - **Symptom:** Finance saw that targets were not showing up for February, March or April - "Finance, 08:20. We sent targets for both stores for February, March and April. The report doesn't show a single target."
 - **Root cause:** In the file ```transform.py```, the function ```clean_targets.py``` was not reading the dates as intended. The intended date format ```dd/mm/yyyy``` had not been specified, so the ```to_datetime``` method defaulted to ```mm/dd/yyyy```. 
 - **Fix:** Added a parameter to the ```to_datetime``` call, ```format = "%d/%m/%Y"```.
-- **Prevention:** a test, a check or a habit that would catch this next time.
+- **Prevention:** ```test_clean_targets_reads_dates_day_first``` in ```test_transform.py```.
 
 ### Fault 3
 
-- **Symptom:** what someone saw, and which message it explains.
-- **Root cause:** the file and function, and why the code gave the wrong result.
-- **Fix:** what you changed.
-- **Prevention:** a test, a check or a habit that would catch this next time.
+- **Symptom:** Finance saw that targets were not showing up for February, March or April - "Finance, 08:20. We sent targets for both stores for February, March and April. The report doesn't show a single target."
+- **Root cause:** In the file ```transform.py```, the regex in the function ```clean_targets``` does not account for all of the possible formats for ```store_id```.
+- **Fix:** Changed regex from ```r"Store (\d)"``` to ```r"(?i)Store[-\s]*[0]*(\d)"``` in the function ```clean_targets```.
+- **Prevention:** ```test_clean_targets_reads_every_store_format``` in ```test_transform.py```.
 
 ### Fault 4
 
