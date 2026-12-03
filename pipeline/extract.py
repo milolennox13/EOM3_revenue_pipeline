@@ -19,8 +19,8 @@ JOIN main.rental AS r
   ON r.rental_id = p.rental_id
 JOIN main.inventory AS i
   ON i.inventory_id = r.inventory_id
-WHERE p.payment_date >= :start
-  AND p.payment_date <= :end
+WHERE CAST(p.payment_date AS DATE) >= :start
+  AND CAST(p.payment_date AS DATE) <= :end
 """
 
 

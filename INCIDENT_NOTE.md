@@ -41,10 +41,10 @@ Copy the block below once for every fault you fixed.
 
 ### Fault 5
 
-- **Symptom:** what someone saw, and which message it explains.
-- **Root cause:** the file and function, and why the code gave the wrong result.
-- **Fix:** what you changed.
-- **Prevention:** a test, a check or a habit that would catch this next time.
+- **Symptom:** Store 1's manager observed that the totals for April were short - "Store 1 manager, 08:40. April is about £3,000 below what our tills recorded."
+- **Root cause:** In the SQL query ```PAYMENTS_SQL``` in the file ```extract.py```, the report end date is compared against the raw ```payment_date```, which is stored as type ```TIMESTAMP```. This means that payments made on the report end date are not included in the report.
+- **Fix:** Edit the query to cast ```payment_date``` to type ```DATE``` before comparison against the report end date.
+- **Prevention:** Check that data exists for the final day of any report.
 
 ### Fault 6
 
